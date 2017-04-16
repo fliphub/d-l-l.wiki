@@ -1,0 +1,155 @@
+[![NPM version][d-l-l-npm-image]][d-l-l-npm-url]
+[![MIT License][license-image]][license-url]
+[![fliphub][gitter-badge]][gitter-url]
+[![flipfam][flipfam-image]][flipfam-url]
+
+[d-l-l-npm-image]: https://img.shields.io/npm/v/d-l-l.svg
+[d-l-l-npm-url]: https://npmjs.org/package/d-l-l
+[license-image]: http://img.shields.io/badge/license-MIT-blue.svg?style=flat
+[license-url]: https://spdx.org/licenses/MIT
+[gitter-badge]: https://img.shields.io/gitter/room/fliphub/pink.svg
+[gitter-url]: https://gitter.im/fliphub/Lobby
+[flipfam-image]: https://img.shields.io/badge/%F0%9F%8F%97%20%F0%9F%92%A0-flipfam-9659F7.svg
+[flipfam-url]: https://www.npmjs.com/package/flipfam
+
+> easy, automatic, optimized dll config handler for webpack
+
+## 📦 install
+```bash
+yarn add d-l-l --dev
+npm i d-l-l --save-dev
+```
+
+## [📘 examples](https://github.com/fliphub/d-l-l/tree/master/examples)
+- [react/inferno](https://github.com/fliphub/d-l-l/tree/master/examples/frontend)
+- [node](https://github.com/fliphub/d-l-l/tree/master/examples/node)
+
+## [🌐 see the full api](https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api)
+
+
+## 👋 intro
+
+Using Webpack [DLL Plugins](https://robertknight.github.io/posts/webpack-dll-plugins/ "Dynamically Linked Library") can have a [drastic build time boost](#-screenshots). It allows creating separate bundles for files & dependencies that do not change often.
+
+Unfortunately, it comes with some problems.
+Thankfully, this package aims to provide solutions for them.
+
+
+### ❎ problems with dll plugin:
+  - can be a pain to configure
+  - requires manually adding plugins, and the entry points in your source code alongside the package dependencies
+  - requires multiple config files
+  - requires multiple build scripts
+  - requires manual cache busting when you change code, which makes it difficult to dynamically include code that does not often change
+  - does not work without even more configuration on nodejs
+
+### ✅ solution
+  - [no need](#-how) to have double config files or double build scripts just for dll
+  - [adding files][docs-find] [that do not change often][docs-lastmodified]
+  - [adding package dependencies][docs-pkg] with easy filtering
+  - [easy (even one line) setup][docs-auto]
+  - [clearing the cache automatically when needed](#how)
+
+## 🖼️ screenshots
+
+without d-l-l
+
+<img width="356" alt="without d-l-l manual" src="https://cloud.githubusercontent.com/assets/4022631/25068619/3008b32c-221e-11e7-8467-267e3827e8c9.png">
+
+
+with d-l-l
+
+<img width="228" alt="with-d-l-l" src="https://cloud.githubusercontent.com/assets/4022631/25068618/300768a0-221e-11e7-9f89-cf19885dea98.png">
+
+
+## ❔ how
+
+Webpack allows exporting an array of configs, so when required, a DLL-only config is created using the provided config(s) & prepended to the array of configs.
+
+Cache files are created in a `.fliphub` folder (_can be added to gitignore, similar to [.happypack][happypack-cache] or similar_), which allows doing some smart-ish checks:
+
+✚ = (dll config will be prepended.)
+
+0. if no cache, ✚
+1. if there are no manifest files, ✚
+2. when [cache-busting-files][docs-cache] change, the cache is busted and ✚
+3. [every X (default 10) builds][docs-everyx] ✚
+4. [after a day since the last build][docs-staletime] ✚
+
+[see the src code][src-shouldBuildDLL]
+
+
+## 📖 usage
+
+```js
+// webpack.config.js
+const DLL = require('d-l-l')
+
+const dll = new DLL()
+const configs = dll
+  .dir(__dirname)
+  .config(config)
+  .find()
+  .pkgDeps()
+  .toConfig()
+
+module.exports = configs
+```
+
+
+advanced
+
+```js
+const DLL = require('d-l-l')
+
+const dll = new DLL()
+const configs = dll
+  .debug(true)
+  // when true, force adds dll config 
+  .shouldBeUsed(process.env.DLL === false)
+  .dir(__dirname)
+  .context('.')
+  .config(config)
+  .staleTimeout({days: 10})
+  .everyX(100)
+  .find('src/**/*.js')
+  .pkgDeps((deps, dev, all) => {
+    if (process.env.NODE_ENV === 'production') return deps
+    return all.filter(dep => !['fliplog'].includes(dep))
+  })
+  .toConfig()
+
+module.exports = configs
+```
+
+
+
+### multiple
+
+> handle an array of webpack configs, flatten the result
+
+```js
+const configs = DLL.configs([config1, config2], (auto, config) => {
+  return auto
+    .dir(__dirname)
+    .config(config)
+    .find('src/**/*.js')
+    .pkgDeps()
+    .toConfig()
+})
+```
+
+
+
+[docs-auto]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#auto-static
+[docs-find]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#find
+[docs-lastmodified]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#lastmodifiedfilter
+[docs-how]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#find
+[docs-pkg]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#pkgdeps
+[docs-cache]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#cachebustingfiles
+[docs-everyx]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#everyx
+[docs-staletime]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#staletime
+
+[src-shouldBuildDLL]: https://github.com/fliphub/d-l-l/tree/master/index.js#449
+
+[happypack-cache]: https://github.com/amireh/happypack#cachepath-string
