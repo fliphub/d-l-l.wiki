@@ -1,5 +1,3 @@
-# ⚡🤸 d-l-l
-
 [![NPM version][d-l-l-npm-image]][d-l-l-npm-url]
 [![MIT License][license-image]][license-url]
 [![fliphub][gitter-badge]][gitter-url]
