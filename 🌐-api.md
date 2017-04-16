@@ -160,6 +160,27 @@ module.exports = configs.toConfig()
 ```
 
 
+
+## `cacheBustingFiles`
+
+> `?` an array of absolute file paths that bust the cache when changed
+
+#### 🗯 arguments
+- ?files
+  - type: `array`
+  - default: `[require.main.filename, resolve(dir, package.json)]`
+
+#### 📘 example
+
+```js
+const {resolve} = require('path')
+const res = rel => resolve(__dirname, rel)
+
+const files = [res('./src/vendor.js'), res('./.babelrc')]
+configs.cacheBustingFiles(files)
+```
+
+
 -------------
 
 ## `auto` (static)
