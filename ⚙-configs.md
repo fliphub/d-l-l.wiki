@@ -49,8 +49,7 @@ const configs = DLL.configs([config1, config2], (auto, config) => {
 ```js
 const {resolve, join} = require('path')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
-const DLL = require('../../')
-// const DLL = require('d-l-l')
+const DLL = require('d-l-l')
 
 // resolve paths for absolute paths
 const dir = __dirname
