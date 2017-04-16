@@ -127,6 +127,8 @@ configs.lastModifiedFilter({days: 1})
 
 > `?⛓` enables or disables debugging logs
 
+[uses fliplog](https://github.com/fliphub/fliplog)
+
 #### 🗯 arguments
 - ?should
   - type: `boolean`
