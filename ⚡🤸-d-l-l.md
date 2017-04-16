@@ -107,6 +107,7 @@ const configs = dll
   .shouldBeUsed(process.env.DLL === false)
   .dir(__dirname)
   .config(config)
+  .output('./dll-output-folder')
   .context('.')
   .everyX(100)
   .staleTimeout({days: 10})
