@@ -10,6 +10,9 @@
 
 ## `dir`
 
+❗ currently, for non-static functions, this has to be the first function called.
+likely this will be improved with a minor refactor.
+
 > `?⛓` directory to resolve paths to
 
 #### 🗯 arguments
