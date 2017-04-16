@@ -10,6 +10,7 @@ http://odetocode.com/blogs/scott/archive/2016/12/01/building-vendor-and-feature-
 - https://github.com/danethurber/webpack-manifest-plugin/tree/master/spec
 - https://webpack.js.org/guides/code-splitting-libraries/#manifest-file
 - https://medium.com/connect-the-dots/caching-assets-long-term-with-webpack-5ad24a4c39bd#.58yunf3an
+- http://stackoverflow.com/questions/36986460/selecting-webpack-dll-bundle-via-scope-mode
 - http://www.developersite.org/101-35917-webpack
 - https://github.com/shlomiassaf/webpack-dll-bundles-plugin
 - https://www.npmjs.com/package/webpack-build-dll-plugin
