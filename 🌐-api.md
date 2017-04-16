@@ -109,22 +109,15 @@ configs
 - type: `object` [fliptime#tillNowSatisfies](https://www.npmjs.com/package/fliptime#️-tillnowsatisfies)
 
 #### 📘 example
-check that the difference is `equal or greater than` specification.
 
-_(use only 1 property, all are `integers`)_
-- longhand: `{seconds, hours, minutes, days, years}`
-- shorthand: `{s, h, m, d, y}`
-
-```js
-// true: was >= 60 seconds ago
-tillNowSatisfies(Date.now() - 60000, {seconds: 60})
-```
+[more on time specification obj](#time-specifications)
 
 would filter [.find](#find) to include files that were last edited at least 1 day ago
 
 ```js
 configs.lastModifiedFilter({days: 1})
 ```
+
 
 
 
@@ -161,12 +154,58 @@ module.exports = configs.toConfig()
 
 
 
+
+----------
+
+
+## `staleTime`
+
+> `?` after a certain number of time since the last DLL build, build it again to keep it fresh
+
+#### 🗯 arguments
+- object
+  - type: `object` [fliptime#tillNowSatisfies](https://www.npmjs.com/package/fliptime#️-tillnowsatisfies)
+  - default: `{days: 1}`
+
+#### 📘 example
+
+[more on time specification obj](#time-specifications)
+
+```js
+configs.everyX(100)
+```
+
+
+
+## `everyX`
+
+> `?` every X number of builds, rebuild the dll
+
+#### 🗯 arguments
+- number
+  - type: `number`
+  - default: `10`
+
+#### 📘 example
+
+```js
+configs.everyX(100)
+```
+
+<!-- [source][src-everyX] -->
+
+
+
+
+
+
+
 ## `cacheBustingFiles`
 
 > `?` an array of absolute file paths that bust the cache when changed using [flipcache](https://www.npmjs.com/package/flipcache)
 
 #### 🗯 arguments
-- ?files
+- files
   - type: `array`
   - default: `[require.main.filename, resolve(dir, package.json)]`
 
@@ -180,6 +219,7 @@ const files = [res('./src/vendor.js'), res('./.babelrc')]
 configs.cacheBustingFiles(files)
 ```
 
+<!-- [source][src-cacheBustingFiles] -->
 
 -------------
 
@@ -226,3 +266,22 @@ const configs = auto
 
 #### 🔙 returns
 `Array<Object>` webpack configs (flattens the return array configs, since each config becomes an array itself to contain dll config when needed)
+
+
+
+
+
+----------
+
+
+## time-specifications
+check that the difference is `equal or greater than` specification.
+
+_(use only 1 property, all are `integers`)_
+- longhand: `{seconds, hours, minutes, days, years}`
+- shorthand: `{s, h, m, d, y}`
+
+```js
+// true: was >= 60 seconds ago
+tillNowSatisfies(Date.now() - 60000, {seconds: 60})
+```
