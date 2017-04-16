@@ -274,7 +274,7 @@ const configs = auto
 
 ## `context`
 
-> `context` property for DLLPlugin
+> `?⛓` `context` property for DLLPlugin
 
 #### 🗯 arguments
 - type: `string` path?? (docs do not seem to cover this)
@@ -283,12 +283,25 @@ const configs = auto
 [Webpack DLLPlugin source](https://github.com/webpack/webpack/blob/9cf5901f37c43e53e7adc831ff30a5a60d12c94e/lib/DllPlugin.js#L17) [Webpack DllReferencePlugin source](https://github.com/webpack/webpack/blob/93ac8e9c3699bf704068eaccaceec57b3dd45a14/lib/DllReferencePlugin.js)
 
 
+## `shouldBeUsed`
+
+> `?⛓` override whether to use dll plugin or not, force using or not
+
+#### 🗯 arguments
+- type: `boolean`
+
+#### 📘 example
+
+```js
+const configs = dll.dir(__dirname).config(config).shouldBeUsed(true).toConfig()
+```
 
 ----------
 
 
 ## time-specifications
-check that the difference is `equal or greater than` specification.
+
+> check that the difference is `equal or greater than` specification.
 
 _(use only 1 property, all are `integers`)_
 - longhand: `{seconds, hours, minutes, days, years}`
