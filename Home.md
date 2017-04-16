@@ -22,11 +22,12 @@ yarn add d-l-l --dev
 npm i d-l-l --save-dev
 ```
 
-## [📘 examples](https://github.com/fliphub/d-l-l/tree/master/examples)
+### [📘 examples](https://github.com/fliphub/d-l-l/tree/master/examples)
 - [react/inferno](https://github.com/fliphub/d-l-l/tree/master/examples/frontend)
 - [node](https://github.com/fliphub/d-l-l/tree/master/examples/node)
-
-## [🌐 see the full api](https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api)
+#### [🌐 full api](https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api)
+#### [⚙ advanced config examples][docs-config]
+#### [🔗 read more webpack dll plugins][docs-resources]
 
 
 ## 👋 intro
@@ -66,12 +67,13 @@ Thankfully, this package aims to provide solutions for them.
 
 Webpack allows exporting an array of configs, so when required, a DLL-only config is created using the provided config(s) & prepended to the array of configs.
 
-Cache files are created in a `.fliphub` folder (_can be added to gitignore, similar to [.happypack][happypack-cache] or similar_), which allows doing some smart-ish checks:
+Cache files are created in a `.fliphub` folder (_can be safely added to gitignore, similar to [.happypack][happypack-cache] or similar_).
+This helps to provide some smart-ish checks:
 
 _✚ = (dll config will be prepended)_
 
-0. if no cache, ✚
-1. if there are no manifest files, ✚
+0. when no cache exists, ✚
+1. when there are no manifest files, ✚
 2. when [cache-busting-files][docs-cache] change, the cache is busted and ✚
 3. [every X (default 10) builds][docs-everyx] ✚
 4. [after a day since the last build][docs-staletime] ✚
@@ -95,38 +97,6 @@ const configs = dll
 
 module.exports = configs
 ```
-
-
-advanced
-
-```js
-const DLL = require('d-l-l')
-
-const dll = new DLL()
-const configs = dll
-  .debug(true)
-  // when true, force adds dll config
-  .shouldBeUsed(process.env.DLL === false)
-  .dir(__dirname)
-  .config(config)
-  .output('./dll-output-folder')
-  .context('.')
-  .everyX(100)
-  .staleTimeout({days: 10})
-  .lastModifiedFilter({days: 1})
-  .find('src/**/*.js')
-  .pkgDeps((deps, dev, all) => {
-    if (process.env.NODE_ENV === 'production') return deps
-    return all.filter(dep => !['fliplog'].includes(dep))
-  })
-  .toConfig()
-
-module.exports = configs
-```
-
-[⚙ see config for example on array of configs][docs-config]
-
-[🔗 see the resources for much more on the webpack dll plugins][docs-resources]
 
 
 [docs-resources]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%94%97-resources
