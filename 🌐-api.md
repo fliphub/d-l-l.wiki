@@ -1,0 +1,207 @@
+- `*` required
+- `?` optional
+- `⛓` [chainable](https://www.npmjs.com/package/flipchain) and returns the instance
+- `🗯` arguments - if applicable
+- `📘` example
+- `🔙` return value
+- `configs` instance of `DLL` with configs to export
+
+
+
+### `dir`
+
+> `?⛓` directory to resolve paths to
+
+#### 🗯 arguments
+- ?directory
+  - type: `string`
+  - default: `process.cwd()`
+
+#### 📘 example
+```js
+configs.dir(__dirname)
+```
+
+
+
+### `config`
+
+> `*⛓` webpack config
+
+#### 🗯 arguments
+  - config
+    - type: `object` [webpack config object](https://webpack.js.org/configuration/#components/sidebar/sidebar.jsx)
+
+#### 📘 example
+```js
+const config = {
+  context: './src',
+  entry: { index: 'index.js' },
+  output: { path: 'output', filename: '[name].js' }
+}
+
+const configs = DLL.config(config)
+```
+
+
+
+### `find`
+
+> `?⛓` find files in src code, use them if they haven't been edited recently
+
+#### 🗯 arguments
+- ?glob
+  - type: `string` [glob](http://www.globtester.com/)
+  - default: `src/**/*.+(js|jsx|ts|tsx)`
+
+#### 📘 example
+
+default
+
+```js
+configs.find()
+```
+
+custom
+
+```js
+configs.find(`src/**/*.+(js|jsx|ts|tsx)`)
+```
+
+
+
+### `pkgDeps`
+
+> `?⛓` loads dependencies, and optionally devDependencies from `package.json`
+
+#### 🗯 arguments
+- ?filterFn(`Array<?dependency: string>, Array<?devDependencies: string>, Array<?allDependencies: string>`)
+  - type: `function`
+  - default: `null`
+
+#### 📘 example
+
+default `package.dependencies`
+
+```js
+configs.pkgDeps()
+```
+
+with filter callback
+
+```js
+configs
+  .pkgDeps((deps, dev, all) => {
+    if (process.env.NODE_ENV === 'production') {
+      return deps
+    }
+    return all.filter(dep => !['fliplog'].includes(dep))
+  })
+```
+
+
+
+### `lastModifiedFilter`
+
+> `?⛓` last modified specification filter for including files that don't change often when using [.find](#find)
+
+#### 🗯 arguments
+- type: `object` [fliptime#tillNowSatisfies](https://www.npmjs.com/package/fliptime#️-tillnowsatisfies)
+
+#### 📘 example
+check that the difference is `equal or greater than` specification.
+
+_(use only 1 property, all are `integers`)_
+- longhand: `{seconds, hours, minutes, days, years}`
+- shorthand: `{s, h, m, d, y}`
+
+```js
+// true: was >= 60 seconds ago
+tillNowSatisfies(Date.now() - 60000, {seconds: 60})
+```
+
+would filter [.find](#find) to include files that were last edited at least 1 day ago
+
+```js
+configs.lastModifiedFilter({days: 1})
+```
+
+
+
+### `debug`
+
+> `?⛓` enables or disables debugging logs
+
+#### 🗯 arguments
+- ?should
+  - type: `boolean`
+
+#### 📘 example
+```js
+configs.debug(true)
+```
+
+
+
+
+
+
+### `toConfig`
+
+> `*` returns an array of webpack configs, your application config(s), alongside dll config(s) when needed
+
+#### 🔙 returns
+`Array<Object>` webpack configs
+
+#### 📘 example
+
+```js
+module.exports = configs.toConfig()
+```
+
+
+-------------
+
+### `auto` (static)
+
+> `?⛓` use all defaults, configure `config` & `dir`, call other required functions automatically
+
+#### 🗯 arguments
+  - `config`
+    - type: `object`
+  - [`dir`](#dir)
+
+#### 🔙 returns
+`Array<Object>` webpack configs
+
+#### 📘 example
+
+```js
+const configs = DLL.auto(config, __dirname)
+```
+
+is the same as using the default values by calling each method manually
+
+```js
+const auto = new DLL()
+const configs = auto
+  .dir(__dirname)
+  .config(config)
+  .find()
+  .pkgDeps()
+  .toConfig()
+```
+
+
+### `configs` (static)
+
+> for an array of configs
+
+#### 🗯 arguments
+  - `configs`
+    - type: `array`
+  - `cb` called for each config, same usage as the [api](#-api)
+    - type: `function`
+
+#### 🔙 returns
+`Array<Object>` webpack configs (flattens the return array configs, since each config becomes an array itself to contain dll config when needed)
