@@ -8,7 +8,7 @@
 
 
 
-### `dir`
+## `dir`
 
 > `?⛓` directory to resolve paths to
 
@@ -24,7 +24,7 @@ configs.dir(__dirname)
 
 
 
-### `config`
+## `config`
 
 > `*⛓` webpack config
 
@@ -45,7 +45,7 @@ const configs = DLL.config(config)
 
 
 
-### `find`
+## `find`
 
 > `?⛓` find files in src code, use them if they haven't been edited recently
 
@@ -70,7 +70,7 @@ configs.find(`src/**/*.+(js|jsx|ts|tsx)`)
 
 
 
-### `pkgDeps`
+## `pkgDeps`
 
 > `?⛓` loads dependencies, and optionally devDependencies from `package.json`
 
@@ -101,7 +101,7 @@ configs
 
 
 
-### `lastModifiedFilter`
+## `lastModifiedFilter`
 
 > `?⛓` last modified specification filter for including files that don't change often when using [.find](#find)
 
@@ -128,7 +128,7 @@ configs.lastModifiedFilter({days: 1})
 
 
 
-### `debug`
+## `debug`
 
 > `?⛓` enables or disables debugging logs
 
@@ -146,7 +146,7 @@ configs.debug(true)
 
 
 
-### `toConfig`
+## `toConfig`
 
 > `*` returns an array of webpack configs, your application config(s), alongside dll config(s) when needed
 
@@ -162,7 +162,7 @@ module.exports = configs.toConfig()
 
 -------------
 
-### `auto` (static)
+## `auto` (static)
 
 > `?⛓` use all defaults, configure `config` & `dir`, call other required functions automatically
 
@@ -193,7 +193,7 @@ const configs = auto
 ```
 
 
-### `configs` (static)
+## `configs` (static)
 
 > for an array of configs
 
