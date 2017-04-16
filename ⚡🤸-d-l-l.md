@@ -106,10 +106,11 @@ const configs = dll
   // when true, force adds dll config
   .shouldBeUsed(process.env.DLL === false)
   .dir(__dirname)
-  .context('.')
   .config(config)
-  .staleTimeout({days: 10})
+  .context('.')
   .everyX(100)
+  .staleTimeout({days: 10})
+  .lastModifiedFilter({days: 1})
   .find('src/**/*.js')
   .pkgDeps((deps, dev, all) => {
     if (process.env.NODE_ENV === 'production') return deps
