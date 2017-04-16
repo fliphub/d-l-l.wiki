@@ -163,7 +163,7 @@ module.exports = configs.toConfig()
 
 ## `cacheBustingFiles`
 
-> `?` an array of absolute file paths that bust the cache when changed
+> `?` an array of absolute file paths that bust the cache when changed using [flipcache](https://www.npmjs.com/package/flipcache)
 
 #### 🗯 arguments
 - ?files
