@@ -1,3 +1,27 @@
+# 👾 minimal
+
+```js
+const DLL = require('d-l-l')
+const configs = DLL.auto(config, __dirname)
+```
+
+# 🎚 common
+
+```js
+const DLL = require('d-l-l')
+
+const dll = new DLL()
+const configs = dll
+  .dir(__dirname)
+  .config(config)
+  .find()
+  .pkgDeps()
+  .toConfig()
+
+module.exports = configs
+```
+
+
 # 🕳 advanced
 
 ```js
@@ -6,20 +30,26 @@ const DLL = require('d-l-l')
 const dll = new DLL()
 const configs = dll
   .debug(true)
+  // when used, returns original config
+  .when(process.env.OG === true, (d) => d.og(false))
   // when true, force adds dll config
-  .shouldBeUsed(process.env.DLL === false)
+  .when(process.env.DLL === true, (d) => d.shouldBeUsed(true))
   .dir(__dirname)
   .config(config)
   .output('./dll-output-folder')
   .context('.')
   .everyX(100)
-  .staleTimeout({days: 10})
+  .staleTime({days: 10})
   .lastModifiedFilter({days: 1})
   .find('src/**/*.js')
-  .pkgDeps((deps, dev, all) => {
-    if (process.env.NODE_ENV === 'production') return deps
-    return all.filter(dep => !['fliplog'].includes(dep))
-  })
+  .pkgDeps()
+  .when(process.env.NODE_ENV === 'production',
+    // if
+    (d) => d.pkgDeps(['lodash', 'babel']),
+    // else
+    (d) => d.pkgDeps((deps, dev, all) =>
+      deps.filter(dep => !['fliplog'].includes(dep)))
+  )
   .toConfig()
 
 module.exports = configs
@@ -27,7 +57,7 @@ module.exports = configs
 
 
 
-### multiple
+### 🎛 multiple
 
 > handle an array of webpack configs, flatten the result
 
