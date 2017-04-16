@@ -301,6 +301,18 @@ const configs = auto
 const configs = dll.dir(__dirname).config(config).shouldBeUsed(true).toConfig()
 ```
 
+
+
+## `clearCache`
+
+> `?⛓` delete the cache files
+
+#### 📘 example
+
+```js
+dll.clearCache()
+```
+
 ----------
 
 
