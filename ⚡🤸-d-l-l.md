@@ -1,3 +1,5 @@
+# ⚡🤸 d-l-l
+
 [![NPM version][d-l-l-npm-image]][d-l-l-npm-url]
 [![MIT License][license-image]][license-url]
 [![fliphub][gitter-badge]][gitter-url]
@@ -29,7 +31,7 @@ npm i d-l-l --save-dev
 
 ## 👋 intro
 
-Using Webpack [DLL Plugins](https://robertknight.github.io/posts/webpack-dll-plugins/ "Dynamically Linked Library") can have a [drastic build time boost](#-screenshots). It allows creating separate bundles for files & dependencies that do not change often.
+Using Webpack [DLL Plugins](https://robertknight.github.io/posts/webpack-dll-plugins/ "Dynamically Linked Library") can have a [drastic build time boost][docs-ss]. It allows creating separate bundles for files & dependencies that do not change often.
 
 Unfortunately, it comes with some problems.
 Thankfully, this package aims to provide solutions for them.
@@ -44,11 +46,11 @@ Thankfully, this package aims to provide solutions for them.
   - does not work without even more configuration on nodejs
 
 ### ✅ solution
-  - [no need](#-how) to have double config files or double build scripts just for dll
+  - [no need][docs-how] to have double config files or double build scripts just for dll
   - [adding files][docs-find] [that do not change often][docs-lastmodified]
   - [adding package dependencies][docs-pkg] with easy filtering
   - [easy (even one line) setup][docs-auto]
-  - [clearing the cache automatically when needed](#how)
+  - [clearing the cache automatically when needed][docs-how]
 
 ## 🖼️ screenshots
 
@@ -105,7 +107,7 @@ const DLL = require('d-l-l')
 const dll = new DLL()
 const configs = dll
   .debug(true)
-  // when true, force adds dll config 
+  // when true, force adds dll config
   .shouldBeUsed(process.env.DLL === false)
   .dir(__dirname)
   .context('.')
@@ -139,8 +141,8 @@ const configs = DLL.configs([config1, config2], (auto, config) => {
 })
 ```
 
-
-
+[docs-how]: https://github.com/fliphub/d-l-l/wiki/%E2%9A%A1%F0%9F%A4%B8-d-l-l#-how
+[docs-ss]: https://github.com/fliphub/d-l-l/wiki/%E2%9A%A1%F0%9F%A4%B8-d-l-l#%EF%B8%8F-screenshots
 [docs-auto]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#auto-static
 [docs-find]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#find
 [docs-lastmodified]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%8C%90-api#lastmodifiedfilter
