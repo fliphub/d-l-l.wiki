@@ -52,13 +52,11 @@ Thankfully, this package aims to provide solutions for them.
 
 ## 🖼️ screenshots
 
-without d-l-l
-
+##### without d-l-l
 <img width="356" alt="without d-l-l manual" src="https://cloud.githubusercontent.com/assets/4022631/25068619/3008b32c-221e-11e7-8467-267e3827e8c9.png">
 
 
-with d-l-l
-
+##### with d-l-l
 <img width="228" alt="with-d-l-l" src="https://cloud.githubusercontent.com/assets/4022631/25068618/300768a0-221e-11e7-9f89-cf19885dea98.png">
 
 
@@ -68,7 +66,7 @@ Webpack allows exporting an array of configs, so when required, a DLL-only confi
 
 Cache files are created in a `.fliphub` folder (_can be added to gitignore, similar to [.happypack][happypack-cache] or similar_), which allows doing some smart-ish checks:
 
-✚ = (dll config will be prepended.)
+_✚ = (dll config will be prepended)_
 
 0. if no cache, ✚
 1. if there are no manifest files, ✚
