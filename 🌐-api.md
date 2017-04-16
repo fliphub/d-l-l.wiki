@@ -183,12 +183,12 @@ configs.everyX(100)
 
 ## `everyX`
 
-> `?` every X number of builds, rebuild the dll
+> `?` every X number of builds, rebuild the dll, clears the cache to keep it light
 
 #### 🗯 arguments
 - number
   - type: `number`
-  - default: `10`
+  - default: `33`
 
 #### 📘 example
 
@@ -199,6 +199,20 @@ configs.everyX(100)
 <!-- [source][src-everyX] -->
 
 
+## `og`
+
+> when needed (e.g. testing time difference), for ease-of-use, this will return the original (og) config in [.toConfig()](#toConfig) regardless of the other settings
+
+#### 🗯 arguments
+- number
+  - type: `number`
+  - default: `33`
+
+#### 📘 example
+
+```js
+configs.everyX(100)
+```
 
 
 
