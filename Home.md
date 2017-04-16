@@ -126,6 +126,10 @@ module.exports = configs
 
 [⚙ see config for example on array of configs][docs-config]
 
+[🔗 see the resources for much more on the webpack dll plugins][docs-resources]
+
+
+[docs-resources]: https://github.com/fliphub/d-l-l/wiki/%F0%9F%94%97-resources
 [docs-config]: https://github.com/fliphub/d-l-l/wiki/%E2%9A%99-configs
 [docs-how]: https://github.com/fliphub/d-l-l/wiki/%E2%9A%A1%F0%9F%A4%B8-d-l-l#-how
 [docs-ss]: https://github.com/fliphub/d-l-l/wiki/%E2%9A%A1%F0%9F%A4%B8-d-l-l#%EF%B8%8F-screenshots
