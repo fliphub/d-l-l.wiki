@@ -271,6 +271,9 @@ const configs = auto
 #### 🔙 returns
 `Array<Object>` webpack configs (flattens the return array configs, since each config becomes an array itself to contain dll config when needed)
 
+#### 📘 [see config for example on array of configs][docs-config]
+
+[docs-config]: https://github.com/fliphub/d-l-l/wiki/%E2%9A%99-configs
 
 ------
 
