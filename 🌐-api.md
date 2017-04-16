@@ -103,7 +103,6 @@ configs
 ```
 
 
-
 ## `lastModifiedFilter`
 
 > `?⛓` last modified specification filter for including files that don't change often when using [.find](#find)
@@ -271,6 +270,17 @@ const configs = auto
 `Array<Object>` webpack configs (flattens the return array configs, since each config becomes an array itself to contain dll config when needed)
 
 
+------
+
+## `context`
+
+> `context` property for DLLPlugin
+
+#### 🗯 arguments
+- type: `string` path?? (docs do not seem to cover this)
+
+
+[Webpack DLLPlugin source](https://github.com/webpack/webpack/blob/9cf5901f37c43e53e7adc831ff30a5a60d12c94e/lib/DllPlugin.js#L17) [Webpack DllReferencePlugin source](https://github.com/webpack/webpack/blob/93ac8e9c3699bf704068eaccaceec57b3dd45a14/lib/DllReferencePlugin.js)
 
 
 
